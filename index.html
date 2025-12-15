@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>achats.eco - Bientôt disponible</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    /* reset box-sizing */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.25rem; }
+
+    .feature-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .tally-container {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Minor responsive tweaks */
+    @media (max-width: 768px) {
+      .container { padding: 2.5rem 1rem; }
+    }
+
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto">
+    <div class="min-h-full gradient-bg">
+      <div class="container">
+        <!-- Hero -->
+        <div class="text-center mb-16">
+          <div class="float-animation inline-block mb-8">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" stroke="white" stroke-width="4" opacity="0.28" />
+              <path d="M25 40L35 50L55 30" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="40" cy="40" r="30" stroke="white" stroke-width="3" opacity="0.55" />
+            </svg>
+          </div>
+
+          <h1 id="main-title" class="text-6xl font-bold text-white mb-4">achats.eco</h1>
+          <p id="subtitle" class="text-2xl text-white opacity-90 mb-8">Bientôt disponible</p>
+          <p id="intro-text" class="text-xl text-white opacity-80 max-w-2xl mx-auto">
+            Reconnectons directement acheteurs publics et producteurs réels. 200 milliards d'euros/an, aujourd'hui captés par des intermédiaires,
+            peuvent enfin soutenir les PME locales.
+          </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="max-w-4xl mx-auto mb-16">
+          <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white border-opacity-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-white">🎯 La Mission</h2>
+            <p class="text-lg text-white text-center opacity-90 leading-relaxed">
+              <strong>Démocratiser la commande publique.</strong><br>
+              200+ milliards d'euros/an captés par des multinationales intermédiaires.<br>
+              L'État paie 3× le prix réel, les PME locales sont exclues.<br><br>
+              <span class="text-xl font-semibold">Achats.eco reconnecte directement acheteurs publics et producteurs réels.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Problem & Solution visual -->
+        <div class="max-w-5xl mx-auto mb-16">
+          <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Le Problème &amp; La Solution</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+              <!-- Before -->
+              <div class="text-center">
+                <h3 class="text-xl font-semibold text-gray-700 mb-6">❌ Système Classique</h3>
+                <svg viewBox="0 0 200 250" class="w-full max-w-xs mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Système classique">
+                  <rect x="60" y="10" width="80" height="40" rx="8" fill="#667eea" opacity="0.9" />
+                  <text x="100" y="35" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Marché Public</text>
+                  <path d="M100 50 L100 90" stroke="#cccccc" stroke-width="8" fill="none" />
+                  <path d="M100 90 L95 80 L105 80 Z" fill="#cccccc" />
+                  <rect x="40" y="100" width="120" height="60" rx="8" fill="#9ca3af" />
+                  <text x="100" y="125" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Le Géant</text>
+                  <text x="100" y="145" text-anchor="middle" fill="white" font-size="11">Intermédiaire</text>
+                  <path d="M160 130 L190 130" stroke="#ef4444" stroke-width="3" stroke-dasharray="4" />
+                  <text x="175" y="120" text-anchor="middle" fill="#ef4444" font-size="9">💸 Étranger</text>
+                  <text x="100" y="185" text-anchor="middle" fill="#ef4444" font-size="16" font-weight="bold">Prix ×3</text>
+                  <text x="100" y="205" text-anchor="middle" fill="#6b7280" font-size="10">Produit 500€ → État paie 1500€</text>
+                </svg>
+              </div>
+
+              <!-- After -->
+              <div class="text-center">
+                <h3 class="text-xl font-semibold text-gray-700 mb-6">✅ Avec achats.eco</h3>
+                <svg viewBox="0 0 200 250" class="w-full max-w-xs mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avec achats.eco">
+                  <rect x="60" y="10" width="80" height="40" rx="8" fill="#667eea" opacity="0.9" />
+                  <text x="100" y="35" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Marché Public</text>
+
+                  <circle cx="100" cy="85" r="15" fill="#10b981" opacity="0.95" />
+                  <text x="100" y="90" text-anchor="middle" fill="white" font-size="10" font-weight="bold">ECO</text>
+
+                  <path d="M100 100 L40 140" stroke="#f59e0b" stroke-width="4" fill="none" />
+                  <circle cx="40" cy="145" r="18" fill="#f59e0b" />
+                  <text x="40" y="150" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PME</text>
+
+                  <path d="M100 100 L70 160" stroke="#ef4444" stroke-width="4" fill="none" />
+                  <circle cx="70" cy="165" r="18" fill="#ef4444" />
+                  <text x="70" y="170" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PME</text>
+
+                  <path d="M100 100 L100 160" stroke="#8b5cf6" stroke-width="4" fill="none" />
+                  <circle cx="100" cy="165" r="18" fill="#8b5cf6" />
+                  <text x="100" y="170" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PME</text>
+
+                  <path d="M100 100 L130 160" stroke="#06b6d4" stroke-width="4" fill="none" />
+                  <circle cx="130" cy="165" r="18" fill="#06b6d4" />
+                  <text x="130" y="170" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PME</text>
+
+                  <path d="M100 100 L160 140" stroke="#ec4899" stroke-width="4" fill="none" />
+                  <circle cx="160" cy="145" r="18" fill="#ec4899" />
+                  <text x="160" y="150" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PME</text>
+
+                  <text x="100" y="205" text-anchor="middle" fill="#10b981" font-size="12">🏡 Local &amp; Régional</text>
+                  <text x="100" y="225" text-anchor="middle" fill="#10b981" font-size="16" font-weight="bold">Prix Juste</text>
+                  <text x="100" y="245" text-anchor="middle" fill="#6b7280" font-size="11">Transparence totale</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison table -->
+        <div class="max-w-5xl mx-auto mb-16">
+          <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 px-8 py-6">
+              <h2 class="text-3xl font-bold text-white text-center">Avant vs Après</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 divide-x divide-gray-200">
+              <!-- AVANT -->
+              <div class="p-8 bg-gray-50">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">❌ Avant</h3>
+                <div class="space-y-4">
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🏢</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">1 Intermédiaire géant</p>
+                      <p class="text-sm text-gray-600">Monopole du marché</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">💰</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">Prix multiplié ×3</p>
+                      <p class="text-sm text-gray-600">Marges excessives</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🔒</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">Opacité totale</p>
+                      <p class="text-sm text-gray-600">Pas de traçabilité</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">✈️</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">Argent à l'étranger</p>
+                      <p class="text-sm text-gray-600">Fuite des capitaux</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🚫</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">PME exclues</p>
+                      <p class="text-sm text-gray-600">Barrières à l'entrée</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- APRES -->
+              <div class="p-8 bg-gradient-to-br from-green-50 to-blue-50">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">✅ Après</h3>
+                <div class="space-y-4">
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🤝</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">5 PME en groupement</p>
+                      <p class="text-sm text-gray-600">Collaboration locale</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">💚</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">Prix Juste</p>
+                      <p class="text-sm text-gray-600">Valeur équitable</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🔍</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">Transparence totale</p>
+                      <p class="text-sm text-gray-600">Traçabilité complète</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🏡</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">Argent reste en région</p>
+                      <p class="text-sm text-gray-600">Économie locale renforcée</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3"><span class="text-2xl">🌱</span>
+                    <div>
+                      <p class="font-semibold text-gray-800">PME valorisées</p>
+                      <p class="text-sm text-gray-600">Accès facilité aux marchés</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3 Solutions -->
+        <div class="max-w-6xl mx-auto mb-16">
+          <h2 class="text-4xl font-bold text-center mb-12 text-white">Les 3 Blocages Résolus</h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="feature-card p-8 rounded-xl">
+              <div class="text-5xl mb-4 text-center">🔍</div>
+              <h3 class="text-xl font-semibold text-white mb-3 text-center">1. Sourcing Simplifié</h3>
+              <p class="text-white opacity-90 text-sm leading-relaxed">Recherchez "Mobilier scolaire bas carbone" → le moteur propose les ébénistes et industriels locaux capables de produire. <strong>Garantie RSE immédiate</strong> via Impactdata.fr.</p>
+            </div>
+            <div class="feature-card p-8 rounded-xl">
+              <div class="text-5xl mb-4 text-center">🤝</div>
+              <h3 class="text-xl font-semibold text-white mb-3 text-center">2. Cotraitance Automatisée</h3>
+              <p class="text-white opacity-90 text-sm leading-relaxed">Notre IA détecte les complémentarités et propose un Groupement Momentané d'Entreprises (GME).</p>
+            </div>
+            <div class="feature-card p-8 rounded-xl">
+              <div class="text-5xl mb-4 text-center">💎</div>
+              <h3 class="text-xl font-semibold text-white mb-3 text-center">3. Transparence des Coûts</h3>
+              <p class="text-white opacity-90 text-sm leading-relaxed">L'acheteur voit la décomposition complète : matière + travail + marge réelle. Fin de la boîte noire.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact -->
+        <div class="max-w-5xl mx-auto mb-16">
+          <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">L'Impact</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3"><span class="text-3xl">💰</span>
+                  <div>
+                    <h4 class="font-bold text-gray-800 text-lg">Économique</h4>
+                    <p class="text-gray-600 text-sm">Prix baisse (moins de marge) + revenus augmentent pour PME. Tous gagnent sauf le rentier.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3"><span class="text-3xl">🤲</span>
+                  <div>
+                    <h4 class="font-bold text-gray-800 text-lg">Social</h4>
+                    <p class="text-gray-600 text-sm">Accès facilité pour structures Insertion/Handicap (SIAE). L'impôt finance directement la solidarité.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3"><span class="text-3xl">🎨</span>
+                  <div>
+                    <h4 class="font-bold text-gray-800 text-lg">Culturel</h4>
+                    <p class="text-gray-600 text-sm">Privilégiez les savoir-faire patrimoniaux (EPV) plutôt que produits standardisés.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3"><span class="text-3xl">🗳️</span>
+                  <div>
+                    <h4 class="font-bold text-gray-800 text-lg">Politique</h4>
+                    <p class="text-gray-600 text-sm">Chaque euro traçable. Le citoyen voit où va son impôt. Confiance restaurée.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter (Tally embed integrated) -->
+        <div class="max-w-2xl mx-auto mb-12">
+          <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <h2 id="cta-text" class="text-3xl font-bold text-center mb-6 text-gray-800">Soyez les premiers informés du lancement</h2>
+            <p class="text-center text-gray-600 mb-8">Inscrivez-vous pour recevoir un accès anticipé et des avantages exclusifs</p>
+
+            <!-- Use src directly to ensure immediate loading; tally widget script is loaded below to handle dynamic sizing -->
+            <div class="tally-container">
+              <iframe
+                id="tally-iframe"
+                src="https://tally.so/embed/ob6ByN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                loading="lazy"
+                width="100%"
+                height="340"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                title="Newsletter achats.eco"
+                style="border:0;display:block;">
+              </iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional info -->
+        <div class="max-w-6xl mx-auto mb-16">
+          <h2 class="text-3xl font-bold text-center mb-8 text-white">Pourquoi maintenant ?</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-white">
+              <h4 class="font-semibold text-lg mb-3">⚡ Urgence budgétaire</h4>
+              <p class="opacity-90 text-sm">Budgets publics contraints. Payer 3× le prix = irresponsable</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-white">
+              <h4 class="font-semibold text-lg mb-3">📜 Cadre légal existant</h4>
+              <p class="opacity-90 text-sm">Lois Climat, EGALIM, AGEC existent. Il manque juste l'outil → Achats.eco</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-white">
+              <h4 class="font-semibold text-lg mb-3">🛡️ Souveraineté</h4>
+              <p class="opacity-90 text-sm">Les crises nous obligent à dépendre moins d'importateurs étrangers</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- For whom -->
+        <div class="max-w-5xl mx-auto mb-16">
+          <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white border-opacity-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white">Pour qui ?</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-white bg-opacity-10 rounded-xl p-5">
+                <h4 class="font-semibold text-lg mb-2 text-white">🏛️ Acheteurs Publics</h4>
+                <p class="opacity-90 text-white text-sm">Sourcing local rapide + RSE automatique + économies</p>
+              </div>
+              <div class="bg-white bg-opacity-10 rounded-xl p-5">
+                <h4 class="font-semibold text-lg mb-2 text-white">🏭 PME &amp; Artisans</h4>
+                <p class="opacity-90 text-white text-sm">Accès aux marchés autrefois interdits + groupement simplifié</p>
+              </div>
+              <div class="bg-white bg-opacity-10 rounded-xl p-5">
+                <h4 class="font-semibold text-lg mb-2 text-white">🏢 Grands Groupes</h4>
+                <p class="opacity-90 text-white text-sm">Supply chain relocalisée + ESG/RSE + traçabilité</p>
+              </div>
+              <div class="bg-white bg-opacity-10 rounded-xl p-5">
+                <h4 class="font-semibold text-lg mb-2 text-white">🤝 Fédérations Pro</h4>
+                <p class="opacity-90 text-white text-sm">Offrir un canal d'affaires direct aux adhérents</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mb-8">
+          <p id="footer-text" class="text-white opacity-70 text-sm">
+            product by <a href="https://circularos.eu" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-100 transition-opacity">CircularOS.eu</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Editable defaults and element SDK integration (if present) */
+    const defaultConfig = {
+      background_gradient_start: "#667eea",
+      background_gradient_end: "#764ba2",
+      card_background: "rgba(255, 255, 255, 0.1)",
+      text_color: "#ffffff",
+      accent_color: "#ffffff",
+      main_title: "achats.eco",
+      subtitle: "Bientôt disponible",
+      intro_text: "Reconnectons directement acheteurs publics et producteurs réels. 200 milliards d'euros/an, aujourd'hui captés par des intermédiaires, peuvent enfin soutenir les PME locales.",
+      cta_text: "Soyez les premiers informés du lancement",
+      footer_text: "product by CircularOS.eu"
+    };
+
+    async function onConfigChange(config) {
+      const bgGradient = `linear-gradient(135deg, ${config.background_gradient_start || defaultConfig.background_gradient_start} 0%, ${config.background_gradient_end || defaultConfig.background_gradient_end} 100%)`;
+      document.querySelector('.gradient-bg').style.background = bgGradient;
+
+      const textColor = config.text_color || defaultConfig.text_color;
+      // Update main textual elements
+      document.querySelectorAll('#main-title, #subtitle, #intro-text, #cta-text').forEach(el => {
+        if (el) el.style.color = textColor;
+      });
+
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('intro-text').textContent = config.intro_text || defaultConfig.intro_text;
+      document.getElementById('cta-text').textContent = config.cta_text || defaultConfig.cta_text;
+
+      const footerEl = document.getElementById('footer-text');
+      const footerText = config.footer_text || defaultConfig.footer_text;
+      footerEl.innerHTML = footerText.replace('CircularOS.eu', '<a href="https://circularos.eu" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-100 transition-opacity">CircularOS.eu</a>');
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_gradient_start || defaultConfig.background_gradient_start,
+            set: (value) => {
+              config.background_gradient_start = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_gradient_start: value });
+            }
+          },
+          {
+            get: () => config.background_gradient_end || defaultConfig.background_gradient_end,
+            set: (value) => {
+              config.background_gradient_end = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_gradient_end: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ["intro_text", config.intro_text || defaultConfig.intro_text],
+        ["cta_text", config.cta_text || defaultConfig.cta_text],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    /* Load Tally embed script to ensure dynamic sizing & any widget features */
+    (function loadTally(){
+      const src = "https://tally.so/widgets/embed.js";
+      if (!document.querySelector(`script[src="${src}"]`)) {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        document.head.appendChild(s);
+      }
+    })();
+
+    /* Optional: small safety for iframe resizing if Tally widget script is blocked:
+       If embed script doesn't resize the iframe, the iframe will still load the form because we set src directly.
+       The height can be adjusted client-side if necessary (not required by default). */
+  </script>
+
+  <!-- Cloudflare-like iframe script (keep if required by your infra) -->
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ae5b7e0c41c13f4',t:'MTc2NTc5OTM3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>
